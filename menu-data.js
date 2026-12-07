@@ -18,7 +18,7 @@ window.MENU_DATA = {
     "note": "Kuskus'u ilk kez deneyeceğim. Takos'un ise müthiş olacağından hiç şüphem yok😋❤️"
   },
   "2026-12-08": {
-    "title": "Kuru Fasulye&Pilavvvvvv",
+    "title": "Kuru Fasulye&Pilav",
     "items": [
       {
         "name": "Kuru Fasulye",
@@ -33,6 +33,11 @@ window.MENU_DATA = {
   },
   "2026-12-09": {
     "title": "Menü planlanmadı",
-    "items": []
+    "items": [
+      {
+        "name": "Cacık",
+        "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRWTK1_V1T1xy-mPtvgnMkRdcf1DV1QNqNlyXDaOSytcvQIVBPT1fB35N8kBbMpHq6nWX1JhcByl2ih48Woumx1ycgkTnxoAb3QyiYzCgGF&s=10"
+      }
+    ]
   }
 };
