@@ -182,8 +182,10 @@
     </main>
     <footer>Aile Mutfağı · Afiyet olsun</footer>
   </div>
-  <script src="./menu-data.js"></script>
   <script>
+    const menuDataScript = document.createElement("script");
+    menuDataScript.src = `./menu-data.js?v=${Date.now()}`;
+    menuDataScript.onload = () => {
     const menus = { ...(window.MENU_DATA ?? {}) };
     const today = new Date();
     let visibleMonth = new Date(today.getFullYear(), today.getMonth(), 1);
@@ -347,6 +349,11 @@
     document.querySelector("#next-month").addEventListener("click", () => changeMonth(1));
     renderDailyMenu(selectedDate);
     renderMonth();
+    };
+    menuDataScript.onerror = () => {
+      document.querySelector("#daily-menu").innerHTML = '<div class="daily-copy"><h2>Menü verisi yüklenemedi</h2></div>';
+    };
+    document.head.append(menuDataScript);
   </script>
 </body>
 </html>
