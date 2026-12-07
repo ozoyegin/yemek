@@ -18,35 +18,21 @@ window.MENU_DATA = {
     "note": "Kuskus'u ilk kez deneyeceğim. Takos'un ise müthiş olacağından hiç şüphem yok😋❤️"
   },
   "2026-12-08": {
-    "title": "Köfte ve patates",
-    "note": "İsterseniz bu örnek kaydı silebilir veya düzenleyebilirsiniz.",
+    "title": "Kuru fasulye&Pilav",
     "items": [
       {
-        "name": "Köfte ve patates",
-        "image": "https://images.unsplash.com/photo-1529042410759-befb1204b468?auto=format&fit=crop&w=1000&q=82"
+        "name": "Kuru fasulye",
+        "image": "https://i.nefisyemektarifleri.com/2013/10/etsiz-kuru-fasulye-tarifi-fotografi.jpg"
       },
       {
-        "name": "Yayla çorbası",
-        "image": "https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=1000&q=82"
-      },
-      {
-        "name": "Bulgur pilavı",
-        "image": "https://images.unsplash.com/photo-1516684732162-798a0062be99?auto=format&fit=crop&w=1000&q=82"
-      },
-      {
-        "name": "Cacık",
-        "image": "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=1000&q=82"
+        "name": "Pirinç Pilavı",
+        "image": "https://www.berceste.com.tr/idea/dm/86/myassets/blogs/pilav-tarifi-tane-tane.jpg?revision=1628682122"
       }
-    ]
+    ],
+    "note": "Annemizin klasik enfes kuru fasulye ve pilavını yiyeceğiz❤️🍽️"
   },
   "2026-12-09": {
     "title": "Mercimek çorbası",
-    "note": "Tek öğünlü menü örneği.",
-    "items": [
-      {
-        "name": "Mercimek çorbası",
-        "image": "https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=1000&q=82"
-      }
-    ]
+    "items": []
   }
 };
