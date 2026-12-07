@@ -25,7 +25,7 @@ window.MENU_DATA = {
         "image": "https://i.nefisyemektarifleri.com/2013/10/etsiz-kuru-fasulye-tarifi-fotografi.jpg"
       },
       {
-        "name": "Pirinç Pilavı",
+        "name": "Pirinç Pilavııııı",
         "image": "https://www.berceste.com.tr/idea/dm/86/myassets/blogs/pilav-tarifi-tane-tane.jpg?revision=1628682122"
       }
     ],
