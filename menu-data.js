@@ -18,7 +18,7 @@ window.MENU_DATA = {
     "note": "Kuskus'u ilk kez deneyeceğim. Takos'un ise müthiş olacağından hiç şüphem yok😋❤️"
   },
   "2026-12-08": {
-    "title": "Kuru Fasulye&Pilav",
+    "title": "Kuru Fasulye&Pilavvvvvv",
     "items": [
       {
         "name": "Kuru Fasulye",
