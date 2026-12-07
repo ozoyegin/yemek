@@ -37,6 +37,10 @@ window.MENU_DATA = {
       {
         "name": "Fırında Tavuk-patatesli",
         "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRvXnogdxp52BwuQGXZ_ndrXV4OwpOpZm-3TjMTh6kCxA&s=10"
+      },
+      {
+        "name": "Cacık",
+        "image": "https://cdn.ye-mek.net/App_UI/Img/webp/1280/2023/03/lokanta-usulu-cacik-resimli-yemek-tarifi(7).webp"
       }
     ]
   }
