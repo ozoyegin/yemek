@@ -18,18 +18,18 @@ window.MENU_DATA = {
     "note": "Kuskus'u ilk kez deneyeceğim. Takos'un ise müthiş olacağından hiç şüphem yok😋❤️"
   },
   "2026-12-08": {
-    "title": "Kuru Fasulye&Pilav",
+    "title": "Kuru fasulye&Pilav",
     "items": [
       {
-        "name": "Kuru Fasulye",
-        "image": "https://d17wu0fn6x6rgz.cloudfront.net/img/w/tarif/mgt/etsiz-kuru-fasulye.webp"
+        "name": "Kuru fasulye",
+        "image": "https://i.nefisyemektarifleri.com/2013/10/etsiz-kuru-fasulye-tarifi-fotografi.jpg"
       },
       {
-        "name": "Pilav",
+        "name": "Pirinç Pilavı",
         "image": "https://www.berceste.com.tr/idea/dm/86/myassets/blogs/pilav-tarifi-tane-tane.jpg?revision=1628682122"
       }
     ],
-    "note": "Annemizin ateşleme roket menüsü😍"
+    "note": "Annemizin klasik enfes kuru fasulye ve pilavını yiyeceğiz❤️🍽️"
   },
   "2026-12-09": {
     "title": "Menü planlanmadı",
