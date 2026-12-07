@@ -363,16 +363,20 @@
     });
     document.querySelector("#save-day").addEventListener("click", saveCurrentMenu);
     document.querySelector("#preview-site").addEventListener("click", async event => {
-      if (!dirty) return;
       event.preventDefault();
-      const previewUrl = event.currentTarget.href;
+      const previewUrl = new URL(event.currentTarget.href);
+      previewUrl.searchParams.set("preview", "1");
+      if (!dirty) {
+        window.location.href = previewUrl.href;
+        return;
+      }
       const draft = previewDraft();
       if (!draft) return;
       try {
         await window.MenuDraftStore.save(dateInput.value, draft);
         menus[dateInput.value] = draft;
         dirty = false;
-        window.location.href = previewUrl;
+        window.location.href = previewUrl.href;
       } catch {
         showStatus("Önizleme taslağı kaydedilemedi. Dosyayı indirip proje klasörüne ekleyebilirsin.", "error");
       }

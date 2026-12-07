@@ -346,13 +346,18 @@
     }
     document.querySelector("#previous-month").addEventListener("click", () => changeMonth(-1));
     document.querySelector("#next-month").addEventListener("click", () => changeMonth(1));
-    window.MenuDraftStore.getAll()
-      .then(drafts => Object.assign(menus, drafts))
-      .catch(() => {})
-      .finally(() => {
-        renderDailyMenu(selectedDate);
-        renderMonth();
-      });
+    function renderMenuPage() {
+      renderDailyMenu(selectedDate);
+      renderMonth();
+    }
+    if (new URLSearchParams(window.location.search).get("preview") === "1") {
+      window.MenuDraftStore.getAll()
+        .then(drafts => Object.assign(menus, drafts))
+        .catch(() => {})
+        .finally(renderMenuPage);
+    } else {
+      renderMenuPage();
+    }
   </script>
 </body>
 </html>
