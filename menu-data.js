@@ -50,6 +50,10 @@ window.MENU_DATA = {
       {
         "name": "Hamsi Kızartma",
         "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSgA2C3vo7izUN8tQQjcEfNXXMnXi5XOzQ_RpuZLUkHoQPfKrSAUCGhS44&s=10"
+      },
+      {
+        "name": "Kakolu Tahin Helva",
+        "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQpRJiaNbOlmmPQFZLiB1R62NpTl9BxC--DI5vRflL8KA&s=10"
       }
     ]
   }
