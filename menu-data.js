@@ -43,5 +43,14 @@ window.MENU_DATA = {
         "image": "https://cdn.ye-mek.net/App_UI/Img/webp/1280/2023/03/lokanta-usulu-cacik-resimli-yemek-tarifi(7).webp"
       }
     ]
+  },
+  "2026-12-10": {
+    "title": "Hamsi Kızartma",
+    "items": [
+      {
+        "name": "Hamsi Kızartma",
+        "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSgA2C3vo7izUN8tQQjcEfNXXMnXi5XOzQ_RpuZLUkHoQPfKrSAUCGhS44&s=10"
+      }
+    ]
   }
 };
