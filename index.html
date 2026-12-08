@@ -29,11 +29,16 @@
     body::before { position: fixed; z-index: -1; inset: 0; background: linear-gradient(rgba(246,247,242,.68), rgba(246,247,242,.75)), url("./images/profil.jpg") center 38% / cover no-repeat; content: ""; }
     button { font: inherit; }
     .page { width: min(1180px, calc(100% - 48px)); margin: 0 auto; }
-    .topbar { min-height: 112px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid rgba(36,92,69,.18); }
+    .topbar { position: relative; min-height: 212px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid rgba(36,92,69,.18); }
     .brand { display: flex; align-items: center; }
-    .brand-name { display: grid; gap: 2px; color: var(--green); text-decoration: none; }
+    .brand-name { display: grid; justify-items: start; gap: 3px; }
+    .brand-name > a { color: var(--green); text-decoration: none; }
     .brand-name strong { font-family: "DM Serif Display", Georgia, serif; font-size: clamp(29px, 4vw, 39px); font-weight: 400; letter-spacing: .035em; line-height: 1; }
-    .brand-name span { padding-left: 3px; color: var(--muted); font-size: 10px; font-weight: 800; letter-spacing: .31em; line-height: 1.5; }
+    .brand-photo-open { position: absolute; top: 50%; left: 50%; z-index: 1; display: grid; padding: 0; place-items: center; overflow: hidden; border: 0; border-radius: 10px; background: transparent; cursor: zoom-in; transform: translate(-50%, -50%); transition: transform .18s ease; }
+    .brand-photo-open:hover { transform: translate(-50%, -50%) scale(1.04); }
+    .brand-photo-open:focus-visible { outline: 3px solid var(--tomato); outline-offset: 3px; }
+    .brand-photo { display: block; width: 168px; height: 190px; border: 2px solid var(--white); border-radius: 10px; object-fit: cover; box-shadow: 0 3px 12px rgba(32,43,37,.24); }
+    .brand-name span { color: var(--muted); font-size: 10px; font-weight: 800; letter-spacing: .2em; white-space: nowrap; }
     .brand-name:focus-visible { outline: 3px solid var(--tomato); outline-offset: 5px; }
     .top-actions { display: flex; align-items: center; gap: 18px; }
     .top-link { color: var(--green); font-size: 13px; font-weight: 700; text-decoration: none; }
@@ -44,8 +49,9 @@
     .photo-close { position: absolute; top: 8px; right: 8px; display: grid; width: 36px; height: 36px; place-items: center; border: 1px solid #536057; border-radius: 50%; color: var(--white); background: #202b25; cursor: pointer; font-size: 22px; line-height: 1; }
     .photo-close:focus-visible, .photo-control:focus-visible, .photo-nav:focus-visible { outline: 3px solid #ef947e; outline-offset: 3px; }
     .photo-stage { display: grid; grid-template-columns: 46px minmax(0, 1fr) 46px; align-items: center; gap: 12px; touch-action: pan-y; }
-    .photo-view { position: relative; display: grid; height: min(68vh, 720px); min-height: 220px; overflow: hidden; place-items: center; background: #090c0a; }
-    .photo-view img { max-width: 100%; max-height: 100%; object-fit: contain; transition: transform .16s ease; user-select: none; pointer-events: none; }
+    .photo-view { position: relative; display: grid; grid-template-rows: minmax(0, 1fr); height: min(68vh, 720px); min-height: 220px; overflow: hidden; place-items: center; background: #090c0a; cursor: grab; touch-action: none; }
+    .photo-view img { min-width: 0; min-height: 0; max-width: 100%; max-height: 100%; object-fit: contain; transition: transform .16s ease; user-select: none; pointer-events: none; }
+    .photo-view.is-dragging { cursor: grabbing; }
     .photo-view.is-error img { display: none; }
     .photo-fallback { display: none; color: #d9e2da; font-size: 14px; }
     .photo-view.is-error .photo-fallback { display: block; }
@@ -100,9 +106,10 @@
     @media (max-width: 850px) { .menu-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } .card-photo { height: 130px; } }
     @media (max-width: 650px) {
       .page { width: min(100% - 32px, 500px); }
-      .topbar { min-height: 82px; }
-      .brand-name strong { font-size: clamp(25px, 7vw, 32px); }
-      .brand-name span { font-size: 8px; letter-spacing: .25em; }
+      .topbar { min-height: 128px; }
+      .brand-name strong { font-size: clamp(20px, 5.6vw, 23px); }
+      .brand-photo { width: 96px; height: 108px; }
+      .brand-name span { font-size: 8px; letter-spacing: .12em; }
       .top-actions { gap: 8px; }
       .top-link { font-size: 10px; }
       .top-link-long { display: none; }
@@ -126,6 +133,13 @@
       .card-copy { padding: 11px 10px 12px; }
       .card-copy h3 { font-size: 12px; }
     }
+    @media (max-width: 380px) {
+      .brand-name strong { font-size: 19px; }
+      .topbar { min-height: 104px; }
+      .brand-name strong { font-size: 18px; }
+      .brand-photo { width: 76px; height: 86px; }
+      .brand-name span { font-size: 7px; letter-spacing: .08em; }
+    }
     @keyframes viewer-open { from { opacity: 0; transform: scale(.98); } to { opacity: 1; transform: scale(1); } }
     @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; } }
   </style>
@@ -134,8 +148,9 @@
   <div class="page">
     <header class="topbar">
       <div class="brand">
-        <a class="brand-name" href="#top"><strong>OZOFAMILY</strong><span>AİLE MUTFAĞI</span></a>
+        <div class="brand-name"><a href="#top"><strong>OZOFAMILY</strong></a><span>AİLE MUTFAĞI</span></div>
       </div>
+      <button class="brand-photo-open" id="brand-photo-open" type="button" aria-label="OZOFAMILY fotoğrafını büyüt"><img class="brand-photo" src="./images/ozo.jpg" alt=""></button>
       <nav class="top-actions" aria-label="Menü bağlantıları">
         <a class="top-link" href="#aylik-menu"><span class="top-link-long">Aylık menü ↓</span><span class="top-link-short">Aylık ↓</span></a>
       </nav>
@@ -194,18 +209,35 @@
     let activeSlide = 0;
     let zoom = 1;
     let swipeStart = null;
+    let panX = 0;
+    let panY = 0;
+    let dragStart = null;
+    function imageCanPan() {
+      return photoViewerImage.offsetWidth * zoom > photoView.clientWidth || photoViewerImage.offsetHeight * zoom > photoView.clientHeight;
+    }
+    function updateImageTransform() {
+      photoViewerImage.style.transform = `translate(${panX}px, ${panY}px) scale(${zoom})`;
+    }
+    function limitImagePan() {
+      const maxX = Math.max(0, (photoViewerImage.offsetWidth * zoom - photoView.clientWidth) / 2);
+      const maxY = Math.max(0, (photoViewerImage.offsetHeight * zoom - photoView.clientHeight) / 2);
+      panX = Math.max(-maxX, Math.min(maxX, panX));
+      panY = Math.max(-maxY, Math.min(maxY, panY));
+    }
     function renderPhotoSlide() {
       const slide = activeSlides[activeSlide];
       photoView.classList.remove("is-error");
       photoViewerImage.alt = slide.alt;
-      photoViewerImage.style.transform = "scale(1)";
+      panX = 0;
+      panY = 0;
+      zoom = 1;
+      updateImageTransform();
       photoViewerImage.src = slide.src;
       document.querySelector("#photo-fallback").textContent = slide.fallback ?? "Fotoğraf yüklenemedi";
       document.querySelector("#photo-counter").textContent = `${activeSlide + 1} / ${activeSlides.length}`;
       document.querySelector("#zoom-level").textContent = "100%";
       document.querySelector("#photo-previous").disabled = activeSlides.length < 2;
       document.querySelector("#photo-next").disabled = activeSlides.length < 2;
-      zoom = 1;
     }
     function openPhotoViewer(slides, index = 0) {
       activeSlides = slides;
@@ -218,11 +250,18 @@
       activeSlide = (activeSlide + amount + activeSlides.length) % activeSlides.length;
       renderPhotoSlide();
     }
-    function changeZoom(amount) {
+    function changeZoom(amount, origin = null) {
+      const previousZoom = zoom;
       zoom = Math.min(3, Math.max(.5, zoom + amount));
-      photoViewerImage.style.transform = `scale(${zoom})`;
+      if (origin && zoom !== previousZoom) {
+        panX = origin.x - (origin.x - panX) * zoom / previousZoom;
+        panY = origin.y - (origin.y - panY) * zoom / previousZoom;
+      }
+      limitImagePan();
+      updateImageTransform();
       document.querySelector("#zoom-level").textContent = `${Math.round(zoom * 100)}%`;
     }
+    document.querySelector("#brand-photo-open").addEventListener("click", () => openPhotoViewer([{ src: document.querySelector("#brand-photo-open img").src, alt: "OZOFAMILY mutfak şefi", fallback: "O" }]));
     document.querySelector("#photo-close").addEventListener("click", () => photoDialog.close());
     document.querySelector("#photo-previous").addEventListener("click", () => movePhotoSlide(-1));
     document.querySelector("#photo-next").addEventListener("click", () => movePhotoSlide(1));
@@ -230,12 +269,21 @@
     document.querySelector("#zoom-in").addEventListener("click", () => changeZoom(.25));
     photoViewerImage.addEventListener("error", () => photoView.classList.add("is-error"));
     photoViewerImage.addEventListener("load", () => photoView.classList.remove("is-error"));
+    photoView.addEventListener("wheel", event => {
+      if (event.deltaY === 0) return;
+      event.preventDefault();
+      const bounds = photoView.getBoundingClientRect();
+      changeZoom(event.deltaY < 0 ? .25 : -.25, {
+        x: event.clientX - bounds.left - bounds.width / 2,
+        y: event.clientY - bounds.top - bounds.height / 2
+      });
+    }, { passive: false });
     photoDialog.addEventListener("click", event => {
       if (event.target === photoDialog) photoDialog.close();
     });
     const photoStage = document.querySelector("#photo-stage");
     photoStage.addEventListener("pointerdown", event => {
-      if (event.target.closest("button")) return;
+      if (event.target.closest("button") || (event.target.closest("#photo-view") && (zoom > 1 || event.pointerType === "mouse") && imageCanPan())) return;
       swipeStart = event.clientX;
       photoStage.setPointerCapture(event.pointerId);
     });
@@ -246,6 +294,27 @@
       swipeStart = null;
     });
     photoStage.addEventListener("pointercancel", () => { swipeStart = null; });
+    photoView.addEventListener("pointerdown", event => {
+      if ((zoom <= 1 && event.pointerType !== "mouse") || !imageCanPan() || (event.pointerType === "mouse" && event.button !== 0)) return;
+      dragStart = { x: event.clientX, y: event.clientY, panX, panY, pointerId: event.pointerId };
+      photoView.setPointerCapture(event.pointerId);
+      photoView.classList.add("is-dragging");
+      event.preventDefault();
+    });
+    photoView.addEventListener("pointermove", event => {
+      if (!dragStart || event.pointerId !== dragStart.pointerId) return;
+      panX = dragStart.panX + event.clientX - dragStart.x;
+      panY = dragStart.panY + event.clientY - dragStart.y;
+      limitImagePan();
+      updateImageTransform();
+    });
+    function stopImageDrag(event) {
+      if (!dragStart || event.pointerId !== dragStart.pointerId) return;
+      dragStart = null;
+      photoView.classList.remove("is-dragging");
+    }
+    photoView.addEventListener("pointerup", stopImageDrag);
+    photoView.addEventListener("pointercancel", stopImageDrag);
     document.addEventListener("keydown", event => {
       if (!photoDialog.open) return;
       if (event.key === "Escape") photoDialog.close();
