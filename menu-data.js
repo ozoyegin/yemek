@@ -60,5 +60,18 @@ window.MENU_DATA = {
         "image": "https://www.kevserinmutfagi.com/wp-content/uploads/2011/04/roka_salatasi1.jpg"
       }
     ]
+  },
+  "2026-12-11": {
+    "title": "Karnabahar Graten",
+    "items": [
+      {
+        "name": "Karnabahar Graten",
+        "image": "https://i.nefisyemektarifleri.com/2018/03/09/kolay-karnabahar-graten-tarifi-videolu-1.jpg"
+      },
+      {
+        "name": "Domates Çorbası",
+        "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSr2rRwUvzEMLvgU5_DAtAyNKXZga8ZUh6FS0icbIBG2UfN0dGvGLKDJUA&s=10"
+      }
+    ]
   }
 };
