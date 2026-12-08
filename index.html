@@ -25,21 +25,16 @@
     }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      color: var(--ink);
-      background: radial-gradient(ellipse at 92% 3%, rgba(214, 230, 215, .48), transparent 29rem), var(--paper);
-    }
+    body { position: relative; isolation: isolate; margin: 0; color: var(--ink); background: var(--paper); }
+    body::before { position: fixed; z-index: -1; inset: 0; background: linear-gradient(rgba(246,247,242,.68), rgba(246,247,242,.75)), url("./images/profil.jpg") center 38% / cover no-repeat; content: ""; }
     button { font: inherit; }
     .page { width: min(1180px, calc(100% - 48px)); margin: 0 auto; }
-    .topbar { min-height: 104px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--line); }
-    .brand { display: flex; align-items: center; gap: 11px; }
-    .brand-avatar { position: relative; display: grid; flex: 0 0 84px; width: 84px; height: 84px; overflow: hidden; padding: 0; place-items: center; border: 1px solid var(--line); border-radius: 50%; color: var(--white); background: var(--green); cursor: zoom-in; }
-    .brand-avatar:focus-visible { outline: 3px solid var(--tomato); outline-offset: 3px; }
-    .brand-avatar-fallback { display: grid; width: 100%; height: 100%; place-items: center; font-family: Georgia, serif; font-size: 32px; }
-    .brand-avatar img { position: absolute; width: 100%; height: 100%; object-fit: cover; inset: 0; }
-    .brand-avatar.is-fallback img { display: none; }
-    .brand-name { color: var(--ink); font-size: 14px; font-weight: 800; text-decoration: none; white-space: nowrap; }
+    .topbar { min-height: 112px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid rgba(36,92,69,.18); }
+    .brand { display: flex; align-items: center; }
+    .brand-name { display: grid; gap: 2px; color: var(--green); text-decoration: none; }
+    .brand-name strong { font-family: "DM Serif Display", Georgia, serif; font-size: clamp(29px, 4vw, 39px); font-weight: 400; letter-spacing: .035em; line-height: 1; }
+    .brand-name span { padding-left: 3px; color: var(--muted); font-size: 10px; font-weight: 800; letter-spacing: .31em; line-height: 1.5; }
+    .brand-name:focus-visible { outline: 3px solid var(--tomato); outline-offset: 5px; }
     .top-actions { display: flex; align-items: center; gap: 18px; }
     .top-link { color: var(--green); font-size: 13px; font-weight: 700; text-decoration: none; }
     .top-link-short { display: none; }
@@ -105,11 +100,9 @@
     @media (max-width: 850px) { .menu-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } .card-photo { height: 130px; } }
     @media (max-width: 650px) {
       .page { width: min(100% - 32px, 500px); }
-      .topbar { min-height: 76px; }
-      .brand { gap: 8px; font-size: 11px; }
-      .brand-avatar { flex-basis: 60px; width: 60px; height: 60px; }
-      .brand-avatar-fallback { font-size: 25px; }
-      .brand-name { font-size: 11px; }
+      .topbar { min-height: 82px; }
+      .brand-name strong { font-size: clamp(25px, 7vw, 32px); }
+      .brand-name span { font-size: 8px; letter-spacing: .25em; }
       .top-actions { gap: 8px; }
       .top-link { font-size: 10px; }
       .top-link-long { display: none; }
@@ -141,8 +134,7 @@
   <div class="page">
     <header class="topbar">
       <div class="brand">
-        <button class="brand-avatar is-fallback" id="profile-open" type="button" aria-label="Profil fotoğrafını büyüt"><span class="brand-avatar-fallback" aria-hidden="true">O</span><img class="profile-photo" data-src="./images/profil.jpg" alt="OZOFAMILY profil fotoğrafı"></button>
-        <a class="brand-name" href="#top">OZOFAMILY AİLE MUTFAĞI</a>
+        <a class="brand-name" href="#top"><strong>OZOFAMILY</strong><span>AİLE MUTFAĞI</span></a>
       </div>
       <nav class="top-actions" aria-label="Menü bağlantıları">
         <a class="top-link" href="#aylik-menu"><span class="top-link-long">Aylık menü ↓</span><span class="top-link-short">Aylık ↓</span></a>
@@ -202,11 +194,6 @@
     let activeSlide = 0;
     let zoom = 1;
     let swipeStart = null;
-    const profilePhoto = document.querySelector("#profile-open img");
-    profilePhoto.addEventListener("error", () => document.querySelector("#profile-open").classList.add("is-fallback"));
-    profilePhoto.addEventListener("load", () => document.querySelector("#profile-open").classList.remove("is-fallback"));
-    profilePhoto.src = profilePhoto.dataset.src;
-
     function renderPhotoSlide() {
       const slide = activeSlides[activeSlide];
       photoView.classList.remove("is-error");
@@ -236,7 +223,6 @@
       photoViewerImage.style.transform = `scale(${zoom})`;
       document.querySelector("#zoom-level").textContent = `${Math.round(zoom * 100)}%`;
     }
-    document.querySelector("#profile-open").addEventListener("click", () => openPhotoViewer([{ src: profilePhoto.dataset.src, alt: "OZOFAMILY profil fotoğrafı", fallback: "O" }]));
     document.querySelector("#photo-close").addEventListener("click", () => photoDialog.close());
     document.querySelector("#photo-previous").addEventListener("click", () => movePhotoSlide(-1));
     document.querySelector("#photo-next").addEventListener("click", () => movePhotoSlide(1));
