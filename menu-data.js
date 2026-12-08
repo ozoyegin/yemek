@@ -54,6 +54,10 @@ window.MENU_DATA = {
       {
         "name": "Kakolu Tahin Helva",
         "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQpRJiaNbOlmmPQFZLiB1R62NpTl9BxC--DI5vRflL8KA&s=10"
+      },
+      {
+        "name": "Roka Salatası",
+        "image": "https://www.kevserinmutfagi.com/wp-content/uploads/2011/04/roka_salatasi1.jpg"
       }
     ]
   }
