@@ -67,8 +67,12 @@
     h1 { margin-bottom: 22px; font-size: clamp(36px, 5vw, 52px); line-height: 1.04; }
     .daily-layout { min-height: 220px; overflow: hidden; border: 1px solid var(--line); border-radius: 8px; background: var(--white); animation: rise-in .55s ease-out both; }
     .daily-copy { padding: 30px clamp(22px, 4vw, 42px) 34px; }
-    .date-line { display: flex; align-items: center; gap: 9px; margin-bottom: 17px; color: var(--muted); font-size: 13px; font-weight: 700; }
+    .date-line { display: flex; align-items: center; flex-wrap: wrap; gap: 9px; margin-bottom: 17px; color: var(--muted); font-size: 13px; font-weight: 700; }
     .date-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--tomato); }
+    .date-navigation { display: flex; align-items: center; gap: 6px; margin-left: auto; }
+    .date-navigation button { display: grid; flex: 0 0 34px; width: 34px; height: 34px; place-items: center; border: 1px solid var(--line); border-radius: 50%; color: var(--green); background: var(--white); cursor: pointer; font-size: 20px; line-height: 1; }
+    .date-navigation button:hover { border-color: var(--green); background: var(--green-soft); }
+    .date-navigation button:focus-visible { outline: 3px solid var(--tomato); outline-offset: 2px; }
     .daily-copy h2 { margin: 0 0 12px; font-size: clamp(29px, 3.4vw, 39px); line-height: 1.1; }
     .meal-note { margin-bottom: 20px; color: var(--muted); font-size: 14px; line-height: 1.75; }
     .daily-items { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
@@ -96,12 +100,14 @@
     .menu-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 15px; }
     .menu-card { padding: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 7px; color: inherit; background: var(--white); text-align: left; cursor: pointer; transition: border-color .18s ease, transform .18s ease, box-shadow .18s ease; animation: rise-in .42s ease-out both; }
     .menu-card:hover { transform: translateY(-3px); border-color: #9db5a1; box-shadow: 0 8px 20px rgba(32,43,37,.08); }
-    .menu-card[aria-pressed="true"] { border: 2px solid var(--green); }
+    .menu-card[aria-pressed="true"] { border: 3px solid var(--tomato); box-shadow: 0 0 0 3px rgba(207,94,71,.2), 0 8px 20px rgba(32,43,37,.12); }
+    .menu-card[data-today="true"] { outline: 2px solid var(--green); outline-offset: 2px; }
     .card-photo { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: minmax(0, 1fr); gap: 2px; height: 142px; overflow: hidden; background: var(--green-soft); }
     .card-photo.photo-count-1 { grid-template-columns: 1fr; }
     .card-photo img { width: 100%; height: 100%; min-height: 0; object-fit: cover; transition: transform .3s ease; }
     .menu-card:hover .card-photo img { transform: scale(1.035); }
     .card-date { position: absolute; left: 10px; top: 10px; max-width: calc(100% - 20px); padding: 6px 8px; border-radius: 3px; color: var(--ink); background: rgba(255,255,255,.95); font-size: 11px; font-weight: 800; line-height: 1.25; text-transform: capitalize; }
+    .today-badge { position: absolute; top: 10px; right: 10px; padding: 6px 8px; border-radius: 3px; color: var(--white); background: var(--green); font-size: 10px; font-weight: 800; line-height: 1.25; text-transform: uppercase; }
     .card-copy { padding: 13px 14px 15px; }
     .card-copy h3 { margin: 0 0 6px; font-size: 13px; line-height: 1.45; }
     .card-copy p { display: -webkit-box; overflow: hidden; margin: 0; color: var(--muted); font-size: 11px; line-height: 1.5; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; }
@@ -359,6 +365,9 @@
         return "";
       }
     }
+    function dateNavigationMarkup(date) {
+      return `<div class="date-line"><span class="date-dot" aria-hidden="true"></span><time>${trDate.format(date)}</time><nav class="date-navigation" aria-label="Gün seçimi"><button type="button" data-day-step="-1" aria-label="Önceki gün" title="Önceki gün">‹</button><button type="button" data-day-step="1" aria-label="Sonraki gün" title="Sonraki gün">›</button></nav></div>`;
+    }
     function renderDailyMenu(date) {
       const meal = mealFor(date);
       const isToday = date.toDateString() === today.toDateString();
@@ -367,7 +376,7 @@
       if (!meal) {
         dailyMenu.innerHTML = `
           <div class="daily-copy">
-            <div class="date-line"><span class="date-dot" aria-hidden="true"></span><time>${trDate.format(date)}</time></div>
+            ${dateNavigationMarkup(date)}
             <h2>Bu gün için menü yok</h2>
             <p class="meal-note">Menüyü <strong>menu-data.js</strong> dosyasına eklediğinde burada görünecek.</p>
           </div>`;
@@ -390,7 +399,7 @@
       }).join("");
       dailyMenu.innerHTML = `
         <div class="daily-copy">
-          <div class="date-line"><span class="date-dot" aria-hidden="true"></span><time>${trDate.format(date)}</time></div>
+          ${dateNavigationMarkup(date)}
           <h2>${escapeHtml(meal.title)}</h2>${meal.note ? `<p class="meal-note">${escapeHtml(meal.note)}</p>` : ""}
           <div class="daily-items">${renderedItems}</div>
           ${photoMessage}
@@ -412,10 +421,12 @@
         const button = document.createElement("button");
         button.type = "button";
         button.className = "menu-card";
+        const isToday = date.toDateString() === today.toDateString();
         button.setAttribute("aria-pressed", String(date.toDateString() === selectedDate.toDateString()));
+        button.dataset.today = String(isToday);
         button.setAttribute("aria-label", `${trDate.format(date)}, ${meal.title}`);
         button.style.animationDelay = `${Math.min(day % 8, 7) * 35}ms`;
-        button.innerHTML = `<div class="card-photo${allPhotosAdded && items.length === 1 ? " photo-count-1" : ""}">${photos}<span class="card-date">${trCardDate.format(date)}</span></div><div class="card-copy"><h3>${escapeHtml(meal.title)}</h3><p>${items.map(item => escapeHtml(item.name)).join(" · ")}</p></div>`;
+        button.innerHTML = `<div class="card-photo${allPhotosAdded && items.length === 1 ? " photo-count-1" : ""}">${photos}<span class="card-date">${trCardDate.format(date)}</span>${isToday ? '<span class="today-badge">Bugün</span>' : ""}</div><div class="card-copy"><h3>${escapeHtml(meal.title)}</h3><p>${items.map(item => escapeHtml(item.name)).join(" · ")}</p></div>`;
         button.addEventListener("click", () => {
           selectedDate = date;
           renderDailyMenu(selectedDate);
@@ -432,8 +443,20 @@
       visibleMonth = new Date(visibleMonth.getFullYear(), visibleMonth.getMonth() + amount, 1);
       renderMonth();
     }
+    function changeSelectedDay(amount) {
+      selectedDate = new Date(selectedDate);
+      selectedDate.setDate(selectedDate.getDate() + amount);
+      visibleMonth = new Date(selectedDate.getFullYear(), selectedDate.getMonth(), 1);
+      renderDailyMenu(selectedDate);
+      renderMonth();
+    }
     document.querySelector("#previous-month").addEventListener("click", () => changeMonth(-1));
     document.querySelector("#next-month").addEventListener("click", () => changeMonth(1));
+    dailyMenu.addEventListener("click", event => {
+      const dayButton = event.target.closest("[data-day-step]");
+      if (!dayButton) return;
+      changeSelectedDay(Number(dayButton.dataset.dayStep));
+    });
     renderDailyMenu(selectedDate);
     renderMonth();
     };
