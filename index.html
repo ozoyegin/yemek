@@ -64,7 +64,32 @@
     .eyebrow { margin: 0 0 9px; color: var(--tomato); font-size: 11px; font-weight: 800; letter-spacing: 1.2px; text-transform: uppercase; }
     h1, h2, h3, p { margin-top: 0; }
     h1, h2 { font-family: "DM Serif Display", Georgia, serif; font-weight: 400; letter-spacing: 0; }
-    h1 { margin-bottom: 22px; font-size: clamp(36px, 5vw, 52px); line-height: 1.04; }
+    h1 { margin-bottom: 0; font-size: clamp(36px, 5vw, 52px); line-height: 1.04; }
+    .daily-heading-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(320px, .75fr); align-items: end; gap: 24px; margin-bottom: 20px; }
+    .daily-heading-copy .eyebrow { margin-bottom: 9px; }
+    .shopping-panel { max-height: 270px; padding: 17px 19px; overflow-y: auto; border: 2px solid var(--ink); border-radius: 4px; background: rgba(255,255,255,.92); box-shadow: 0 8px 22px rgba(32,43,37,.08); }
+    .shopping-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+    .shopping-heading h2 { margin: 0; color: var(--green); font-family: "Manrope", sans-serif; font-size: 14px; font-weight: 800; }
+    .shopping-count { color: var(--muted); font-size: 10px; font-weight: 700; white-space: nowrap; }
+    .shopping-instruction { margin: -5px 0 9px; color: var(--muted); font-size: 10px; }
+    .shopping-buy-list { margin-bottom: 12px; padding: 9px 10px; border: 1px solid #cbd9cc; border-radius: 4px; background: var(--green-soft); }
+    .shopping-buy-list > h3 { margin: 0 0 7px; color: var(--tomato); font-size: 12px; font-weight: 800; }
+    .shopping-buy-days { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .shopping-buy-day { min-width: 0; padding: 8px; border: 1px solid var(--line); border-radius: 4px; background: var(--white); }
+    .shopping-buy-day h4 { display: flex; align-items: baseline; justify-content: space-between; gap: 5px; margin: 0 0 6px; color: var(--green); font-size: 10px; font-weight: 800; text-transform: capitalize; }
+    .shopping-buy-day h4 span { flex: 0 0 auto; color: var(--muted); font-size: 9px; }
+    .shopping-buy-items { display: grid; gap: 5px; margin: 0; padding: 0; list-style: none; }
+    .shopping-buy-item { display: grid; gap: 1px; color: var(--ink); font-size: 11px; line-height: 1.4; }
+    .shopping-buy-item small { color: var(--muted); font-size: 9px; }
+    .shopping-day + .shopping-day { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--line); }
+    .shopping-day h3 { margin: 0 0 6px; color: var(--ink); font-size: 11px; font-weight: 800; text-transform: capitalize; }
+    .shopping-meal { margin: 0 0 5px; color: var(--muted); font-size: 10px; font-weight: 700; }
+    .shopping-items { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; }
+    .shopping-item { display: flex; align-items: flex-start; gap: 7px; color: var(--ink); font-size: 11px; line-height: 1.45; cursor: pointer; }
+    .shopping-item input { flex: 0 0 auto; width: 14px; height: 14px; margin: 1px 0 0; accent-color: var(--tomato); }
+    .shopping-item.is-missing span { color: #9a4a37; font-weight: 700; }
+    .shopping-missing, .shopping-empty { margin: 4px 0 0; color: #9a4a37; font-size: 10px; line-height: 1.5; }
+    .shopping-empty { color: var(--muted); }
     .daily-layout { min-height: 220px; overflow: hidden; border: 1px solid var(--line); border-radius: 8px; background: var(--white); animation: rise-in .55s ease-out both; }
     .daily-copy { padding: 30px clamp(22px, 4vw, 42px) 34px; }
     .date-line { display: flex; align-items: center; flex-wrap: wrap; gap: 9px; margin-bottom: 17px; color: var(--muted); font-size: 13px; font-weight: 700; }
@@ -132,6 +157,8 @@
       .photo-nav { width: 32px; height: 38px; border-radius: 5px; }
       .photo-counter { margin-left: 5px; }
       main { padding-top: 29px; }
+      .daily-heading-row { grid-template-columns: 1fr; gap: 16px; }
+      .shopping-panel { max-height: 250px; padding: 14px 15px; }
       .daily-items { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
       .daily-item-copy { padding: 9px 10px 11px; }
       .daily-item-copy h3 { font-size: 12px; }
@@ -151,6 +178,7 @@
       .brand-name strong { font-size: 18px; }
       .brand-photo { width: 76px; height: 86px; }
       .brand-name span { font-size: 7px; letter-spacing: .08em; }
+      .shopping-buy-days { grid-template-columns: 1fr; }
     }
     @keyframes viewer-open { from { opacity: 0; transform: scale(.98); } to { opacity: 1; transform: scale(1); } }
     @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; } }
@@ -183,8 +211,21 @@
     </dialog>
     <main id="top">
       <section aria-labelledby="daily-title">
-        <p class="eyebrow" id="daily-eyebrow">Bugün sofrada ne var?</p>
-        <h1 id="daily-title">Günün Menüsü</h1>
+        <div class="daily-heading-row">
+          <div class="daily-heading-copy">
+            <p class="eyebrow" id="daily-eyebrow">Bugün sofrada ne var?</p>
+            <h1 id="daily-title">Günün Menüsü</h1>
+          </div>
+          <aside class="shopping-panel" aria-labelledby="shopping-title">
+            <div class="shopping-heading">
+              <h2 id="shopping-title">Bugün ve yarın · Malzeme listesi</h2>
+              <span class="shopping-count" id="shopping-count" aria-live="polite"></span>
+            </div>
+            <p class="shopping-instruction">Eksik olanları işaretle; seçtiklerin aşağıdaki alışveriş listesine eklenir.</p>
+            <div id="shopping-list" aria-live="polite"></div>
+            <p class="shopping-empty" id="shopping-status" role="status" hidden></p>
+          </aside>
+        </div>
         <div class="daily-layout" id="daily-menu" aria-live="polite"></div>
       </section>
       <section class="month-section" id="aylik-menu" aria-labelledby="month-title">
@@ -212,7 +253,22 @@
     const trCardDate = new Intl.DateTimeFormat("tr-TR", { day: "numeric", month: "long", weekday: "long" });
     const trMonth = new Intl.DateTimeFormat("tr-TR", { month: "long", year: "numeric" });
     const dailyMenu = document.querySelector("#daily-menu");
+    const shoppingList = document.querySelector("#shopping-list");
+    const shoppingCount = document.querySelector("#shopping-count");
+    const shoppingStatus = document.querySelector("#shopping-status");
     const menuGrid = document.querySelector("#menu-grid");
+    const shoppingStorageKey = "ozofamily-shopping-missing-v2";
+    let shoppingMissing = {};
+    try {
+      const savedShoppingMissing = localStorage.getItem(shoppingStorageKey);
+      shoppingMissing = savedShoppingMissing ? JSON.parse(savedShoppingMissing) : {};
+      if (!shoppingMissing || typeof shoppingMissing !== "object" || Array.isArray(shoppingMissing)) throw new Error("Geçersiz alışveriş listesi verisi.");
+    } catch (error) {
+      shoppingMissing = {};
+      shoppingStatus.hidden = false;
+      shoppingStatus.textContent = "Önceki malzeme işaretleri okunamadı; liste sıfırlandı.";
+      console.error("Alışveriş listesi yüklenemedi.", error);
+    }
     const photoDialog = document.querySelector("#photo-dialog");
     const photoView = document.querySelector("#photo-view");
     const photoViewerImage = document.querySelector("#photo-viewer-image");
@@ -348,6 +404,63 @@
     function mealFor(date) {
       return menus[dateKey(date)];
     }
+    function renderShoppingList() {
+      const tomorrow = new Date(today);
+      tomorrow.setDate(tomorrow.getDate() + 1);
+      let totalIngredients = 0;
+      const missingItemsByDay = [[], []];
+      const days = [today, tomorrow].map((date, index) => {
+        const meal = mealFor(date);
+        const label = index === 0 ? "Bugün" : "Yarın";
+        const items = (meal?.items ?? []).filter(item => item.name);
+        const ingredientRows = [];
+        const missingMeals = [];
+        items.forEach(item => {
+          const ingredients = Array.isArray(item.ingredients) ? item.ingredients.filter(ingredient => typeof ingredient === "string" && ingredient.trim()) : [];
+          if (!ingredients.length) {
+            missingMeals.push(item.name);
+            return;
+          }
+          ingredientRows.push(`<p class="shopping-meal">${escapeHtml(item.name)}</p><ul class="shopping-items">${ingredients.map(ingredient => {
+            const key = `${dateKey(date)}|${item.name}|${ingredient}`;
+            const checked = shoppingMissing[key] === true;
+            totalIngredients += 1;
+            if (checked) missingItemsByDay[index].push(`<li class="shopping-buy-item"><span>${escapeHtml(ingredient)}</span><small>${escapeHtml(item.name)}</small></li>`);
+            return `<li><label class="shopping-item${checked ? " is-missing" : ""}"><input type="checkbox" data-shopping-key="${escapeHtml(key)}" aria-label="${escapeHtml(ingredient)} eksik"${checked ? " checked" : ""}><span>${escapeHtml(ingredient)}</span></label></li>`;
+          }).join("")}</ul>`);
+        });
+        const dayContent = !meal
+          ? '<p class="shopping-empty">Bu gün için menü planlanmamış.</p>'
+          : `${ingredientRows.join("")}${missingMeals.length ? `<p class="shopping-missing">Malzeme listesi girilmemiş: ${missingMeals.map(escapeHtml).join(", ")}</p>` : ""}${!ingredientRows.length && !missingMeals.length ? '<p class="shopping-empty">Bu menü için yemek eklenmemiş.</p>' : ""}`;
+        return `<section class="shopping-day"><h3>${label} · ${escapeHtml(trDate.format(date))}</h3>${dayContent}</section>`;
+      });
+      const totalMissing = missingItemsByDay.reduce((total, items) => total + items.length, 0);
+      const buyDays = [today, tomorrow].map((date, index) => {
+        const label = index === 0 ? "Bugün" : "Yarın";
+        const items = missingItemsByDay[index];
+        const content = items.length ? `<ul class="shopping-buy-items">${items.join("")}</ul>` : '<p class="shopping-empty">Eksik yok.</p>';
+        return `<section class="shopping-buy-day"><h4>${label} · ${escapeHtml(trDate.format(date))}<span>${items.length}</span></h4>${content}</section>`;
+      });
+      const buyList = `<section class="shopping-buy-list"><h3>Marketten Alınacaklar (${totalMissing})</h3><div class="shopping-buy-days">${buyDays.join("")}</div></section>`;
+      shoppingList.innerHTML = `${buyList}${days.join("")}`;
+      shoppingCount.textContent = `${totalIngredients} malzeme · ${totalMissing} eksik`;
+    }
+    shoppingList.addEventListener("change", event => {
+      const checkbox = event.target.closest("[data-shopping-key]");
+      if (!checkbox) return;
+      const key = checkbox.dataset.shoppingKey;
+      if (checkbox.checked) shoppingMissing[key] = true;
+      else delete shoppingMissing[key];
+      try {
+        localStorage.setItem(shoppingStorageKey, JSON.stringify(shoppingMissing));
+        shoppingStatus.hidden = true;
+      } catch (error) {
+        shoppingStatus.hidden = false;
+        shoppingStatus.textContent = "İşaretler bu tarayıcıda kaydedilemedi.";
+        console.error("Alışveriş listesi kaydedilemedi.", error);
+      }
+      renderShoppingList();
+    });
     function escapeHtml(value) {
       return String(value ?? "").replace(/[&<>"']/g, character => ({
         "&": "&amp;",
@@ -457,6 +570,7 @@
       if (!dayButton) return;
       changeSelectedDay(Number(dayButton.dataset.dayStep));
     });
+    renderShoppingList();
     renderDailyMenu(selectedDate);
     renderMonth();
     };
