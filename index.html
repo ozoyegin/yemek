@@ -74,7 +74,7 @@
     .shopping-instruction { margin: -5px 0 9px; color: var(--muted); font-size: 10px; }
     .shopping-buy-list { margin-bottom: 12px; padding: 9px 10px; border: 1px solid #cbd9cc; border-radius: 4px; background: var(--green-soft); }
     .shopping-buy-list > h3 { margin: 0 0 7px; color: var(--tomato); font-size: 12px; font-weight: 800; }
-    .shopping-buy-days { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .shopping-buy-days { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
     .shopping-buy-day { min-width: 0; padding: 8px; border: 1px solid var(--line); border-radius: 4px; background: var(--white); }
     .shopping-buy-day h4 { display: flex; align-items: baseline; justify-content: space-between; gap: 5px; margin: 0 0 6px; color: var(--green); font-size: 10px; font-weight: 800; text-transform: capitalize; }
     .shopping-buy-day h4 span { flex: 0 0 auto; color: var(--muted); font-size: 9px; }
@@ -218,7 +218,7 @@
           </div>
           <aside class="shopping-panel" aria-labelledby="shopping-title">
             <div class="shopping-heading">
-              <h2 id="shopping-title">Bugün ve yarın · Malzeme listesi</h2>
+              <h2 id="shopping-title">Önümüzdeki 3 gün · Malzeme listesi</h2>
               <span class="shopping-count" id="shopping-count" aria-live="polite"></span>
             </div>
             <p class="shopping-instruction">Eksik olanları işaretle; seçtiklerin aşağıdaki alışveriş listesine eklenir.</p>
@@ -405,13 +405,17 @@
       return menus[dateKey(date)];
     }
     function renderShoppingList() {
-      const tomorrow = new Date(today);
-      tomorrow.setDate(tomorrow.getDate() + 1);
+      const dayLabels = ["Bugün", "Yarın", "Öbür gün"];
+      const shoppingDates = dayLabels.map((_, index) => {
+        const date = new Date(today);
+        date.setDate(date.getDate() + index);
+        return date;
+      });
       let totalIngredients = 0;
-      const missingItemsByDay = [[], []];
-      const days = [today, tomorrow].map((date, index) => {
+      const missingItemsByDay = shoppingDates.map(() => []);
+      const days = shoppingDates.map((date, index) => {
         const meal = mealFor(date);
-        const label = index === 0 ? "Bugün" : "Yarın";
+        const label = dayLabels[index];
         const items = (meal?.items ?? []).filter(item => item.name);
         const ingredientRows = [];
         const missingMeals = [];
@@ -435,8 +439,8 @@
         return `<section class="shopping-day"><h3>${label} · ${escapeHtml(trDate.format(date))}</h3>${dayContent}</section>`;
       });
       const totalMissing = missingItemsByDay.reduce((total, items) => total + items.length, 0);
-      const buyDays = [today, tomorrow].map((date, index) => {
-        const label = index === 0 ? "Bugün" : "Yarın";
+      const buyDays = shoppingDates.map((date, index) => {
+        const label = dayLabels[index];
         const items = missingItemsByDay[index];
         const content = items.length ? `<ul class="shopping-buy-items">${items.join("")}</ul>` : '<p class="shopping-empty">Eksik yok.</p>';
         return `<section class="shopping-buy-day"><h4>${label} · ${escapeHtml(trDate.format(date))}<span>${items.length}</span></h4>${content}</section>`;
