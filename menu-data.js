@@ -310,77 +310,77 @@ window.MENU_DATA = {
       {
         "name": "Zeytinyağlı fava",
         "image": "https://images.unsplash.com/photo-1605402966404-ec40b9bd5009?auto=format&fit=crop&w=800&q=80",
-        "ingredients": ["2 su bardağı kuru iç bakla", "1 soğan", "1/2 çay bardağı zeytinyağı", "1 tatlı kaşığı şeker", "Dereotu", "Limon"],
-        "recipe": "Kuru iç baklayı yıkayıp mümkünse 6-8 saat suda bekletin; süzüp tencereye alın. Üzerini 3-4 parmak geçecek su, iri doğranmış soğan ve şekeri ekleyin; baklalar dağılacak kadar yumuşayana dek yaklaşık 35-45 dakika pişirin, gerekirse sıcak su ekleyin. Zeytinyağını ilave edip el blenderıyla pürüzsüzleştirin. Islatılmış bir kaba yayıp oda sıcaklığında soğutun, ardından buzdolabında en az 2 saat dinlendirin; dereotu ve limonla dilimleyerek servis edin."
+        "ingredients": ["1/2 su bardağı kuru iç bakla", "1/2 küçük soğan", "1 yemek kaşığı zeytinyağı", "1 çay kaşığı şeker", "Biraz dereotu", "1/4 limon"],
+        "recipe": "Kuru iç baklayı yıkayıp mümkünse 6-8 saat suda bekletin; süzüp küçük bir tencereye alın. Üzerini 2-3 parmak geçecek suyu, yarım küçük soğanı ve şekeri ekleyin. Baklalar dağılacak kadar yumuşayana dek yaklaşık 35-45 dakika pişirin; gerekirse az sıcak su ekleyin. Zeytinyağını ilave edip el blenderıyla pürüzsüzleştirin. Küçük bir kaba yayıp soğutun ve buzdolabında en az 2 saat dinlendirin; dereotu ve limonla süsleyip tadımlık porsiyonlarda servis edin."
       },
       {
         "name": "Cevizli muhammara",
         "image": "https://images.unsplash.com/photo-1542528180-0c79567c66de?auto=format&fit=crop&w=800&q=80",
-        "ingredients": ["3 közlenmiş kırmızı biber", "1 su bardağı ceviz içi", "2 yemek kaşığı galeta unu", "1 yemek kaşığı nar ekşisi", "1 diş sarımsak", "1 yemek kaşığı zeytinyağı", "Kimyon, pul biber"],
-        "recipe": "Közlenmiş biberlerin kabuklarını soyup çekirdeklerini çıkarın; fazla suyunu süzdürün. Ceviz, galeta unu, nar ekşisi, sarımsak, kimyon ve pul biberle birlikte rondoya alın. Karışım sürülebilir ama hafif taneli kalana kadar kısa aralıklarla çekin; kıvam koyuysa 1-2 kaşık su ekleyin. Servis tabağına alıp zeytinyağı ve ayrılmış cevizle tamamlayın."
+        "ingredients": ["1 közlenmiş kırmızı biber", "1/3 su bardağı ceviz içi", "1 yemek kaşığı galeta unu", "1 tatlı kaşığı nar ekşisi", "1 küçük diş sarımsak", "1 tatlı kaşığı zeytinyağı", "Az kimyon ve pul biber"],
+        "recipe": "Közlenmiş biberin kabuğunu soyup çekirdeklerini çıkarın ve fazla suyunu süzdürün. Ceviz, galeta unu, nar ekşisi, sarımsak ve baharatlarla rondoda kısa aralıklarla çekin; hafif taneli kalsın. Kıvam koyuysa 1-2 kaşık su ekleyin. Küçük bir kâsede servis edin; listedeki zeytinyağını üzerine gezdirin."
       },
       {
         "name": "Dereotlu haydari",
         "image": "https://images.unsplash.com/photo-1571212515416-fef01fc43637?auto=format&fit=crop&w=800&q=80",
-        "ingredients": ["1,5 su bardağı süzme yoğurt", "100 g beyaz peynir", "1 diş sarımsak", "1 yemek kaşığı zeytinyağı", "Dereotu", "Kuru nane"],
-        "recipe": "Beyaz peyniri çatalla tamamen ezin; süzme yoğurtla pürüzsüzleşene kadar karıştırın. Dövülmüş sarımsağı, ince kıyılmış dereotunu ve naneyi ekleyin; peynir tuzlu olabileceğinden tuz eklemeden önce tadına bakın. Karışım fazla koyuysa bir kaşık yoğurtla açın. Üzerine zeytinyağı gezdirin, üzerini kapatıp buzdolabında en az 30 dakika dinlendirin; soğuk servis edin."
+        "ingredients": ["1/2 su bardağı süzme yoğurt (yaklaşık 120 g)", "40 g beyaz peynir", "1/2 küçük diş sarımsak", "1 tatlı kaşığı zeytinyağı", "Biraz dereotu", "Az kuru nane"],
+        "recipe": "Beyaz peyniri çatalla ezin ve süzme yoğurtla karıştırın. Ezilmiş sarımsağı, ince kıyılmış dereotunu ve naneyi ekleyin; peynir tuzlu olabileceğinden tuz eklemeden önce tadına bakın. Küçük bir kâseye alıp listedeki zeytinyağını üzerine gezdirin. Buzdolabında en az 30 dakika dinlendirip soğuk servis edin."
       },
       {
         "name": "Klasik humus ve renkli sebze çubukları",
         "image": "https://images.unsplash.com/photo-1637949385162-e416fb15b2ce?auto=format&fit=crop&w=800&q=80",
-        "ingredients": ["2 su bardağı haşlanmış nohut", "2 yemek kaşığı tahin", "1 limon", "1 diş sarımsak", "2 yemek kaşığı zeytinyağı", "Kimyon", "Havuç, salatalık ve renkli biber"],
-        "recipe": "Nohutların kabuklarını daha ipeksi bir kıvam için elinizle ayıklayın. Nohut, tahin, limon suyu, sarımsak ve kimyonu rondoda çekin; karıştırırken zeytinyağını ve azar azar 3-4 yemek kaşığı soğuk suyu ekleyin. Tuzu tadına göre ayarlayıp pürüzsüz olana kadar çekin. Havuç, salatalık ve biberleri çubuk doğrayın; humusu tabağa yayıp sebzelerle sunun."
+        "ingredients": ["1/2 su bardağı haşlanmış nohut", "1 yemek kaşığı tahin", "1/2 limon", "1/2 küçük diş sarımsak", "1 tatlı kaşığı zeytinyağı", "Az kimyon", "1 küçük havuç, 1/2 salatalık ve 1/2 renkli biber"],
+        "recipe": "Nohut, tahin, yarım limonun suyu, sarımsak ve kimyonu rondoda çekin; listedeki zeytinyağını ve azar azar 1-2 yemek kaşığı soğuk suyu ekleyin. Pürüzsüz olunca küçük bir tabağa alın. Havuç, salatalık ve biberi çubuk doğrayıp humusla birlikte sunun."
       },
       {
         "name": "Nar taneli pancar ve yoğurt mezesi",
         "image": "https://images.unsplash.com/photo-1583019107470-5bf8e4a96314?auto=format&fit=crop&w=800&q=80",
-        "ingredients": ["3 orta boy pancar", "1 su bardağı yoğurt", "1 diş sarımsak", "1/2 su bardağı nar tanesi", "1 yemek kaşığı zeytinyağı", "Dereotu"],
-        "recipe": "Pancarları yıkayıp kabuklarıyla tencereye alın; üzerini geçecek suda çatal kolayca girene kadar 30-40 dakika haşlayın. Soğuyunca kabuklarını soyup rendeleyin ve fazla suyunu hafifçe sıkın. Yoğurdu ezilmiş sarımsakla karıştırıp pancarla birleştirin. Servisten hemen önce nar taneleri, dereotu ve zeytinyağıyla süsleyin."
+        "ingredients": ["1 orta boy pancar", "1/2 su bardağı yoğurt", "1/2 küçük diş sarımsak", "2 yemek kaşığı nar tanesi", "1 tatlı kaşığı zeytinyağı", "Biraz dereotu"],
+        "recipe": "Pancarı yıkayıp kabuğuyla, çatal kolayca girene kadar yaklaşık 30-40 dakika haşlayın. Soğuyunca soyup rendeleyin ve fazla suyunu hafifçe sıkın. Yoğurdu ezilmiş sarımsakla karıştırıp pancarla birleştirin. Küçük bir kâseye alıp nar taneleri, dereotu ve listedeki zeytinyağıyla süsleyin."
       },
       {
         "name": "Zeytinyağlı yaprak sarma",
         "image": "https://images.unsplash.com/photo-1580069491658-8220b0e8722d?auto=format&fit=crop&w=800&q=80",
-        "ingredients": ["30 salamura asma yaprağı", "1 su bardağı pirinç", "2 soğan", "2 yemek kaşığı kuş üzümü", "1 yemek kaşığı dolmalık fıstık", "1/3 su bardağı zeytinyağı", "Maydanoz, nane, yenibahar", "1 limon"],
-        "recipe": "Yaprakları tuzunu azaltmak için sıcak suda 2-3 dakika bekletip durulayın. Soğanı zeytinyağının bir kısmında yumuşatın; yıkanmış pirinç, kuş üzümü ve fıstığı ekleyip 2 dakika kavurun. 1 su bardağı sıcak su ve baharatları katın, suyunu çekene kadar yarı pişirip soğutun; maydanoz ve naneyi karıştırın. Harcı yapraklara ince bir sıra halinde koyup sıkıca sarın, tencereye dizin. Limon suyu, kalan yağ ve yaprakları yarıya kadar örtecek sıcak su ekleyin; üstüne tabak kapatıp kısık ateşte 35-40 dakika pişirin. Soğuduktan sonra servis edin."
+        "ingredients": ["12 salamura asma yaprağı", "1/3 su bardağı pirinç", "1/2 küçük soğan", "1 tatlı kaşığı kuş üzümü", "1 tatlı kaşığı dolmalık fıstık", "1,5 yemek kaşığı zeytinyağı", "Biraz maydanoz, nane ve yenibahar", "1/2 limon"],
+        "recipe": "Yaprakları tuzunu azaltmak için sıcak suda 2-3 dakika bekletip durulayın. Yarım küçük soğanı 1 yemek kaşığı zeytinyağında yumuşatın; yıkanmış pirinç, kuş üzümü ve fıstığı ekleyip 2 dakika kavurun. 1/3 su bardağı sıcak su ve baharatları katın, suyunu çekene kadar yarı pişirip soğutun; maydanoz ve naneyi karıştırın. Harcı 12 yaprağa paylaştırıp ince sarın ve küçük bir tencereye dizin. Yarım limonun suyu, kalan zeytinyağı ve yaprakları yarıya kadar örtecek sıcak suyu ekleyin; üstüne tabak kapatıp kısık ateşte 30-35 dakika pişirin. Soğuduktan sonra kişi başı 3 adet olacak şekilde servis edin."
       },
       {
         "name": "Sıcak sarımsaklı tereyağlı karides",
         "image": "https://images.unsplash.com/photo-1625943553852-781c6dd46faa?auto=format&fit=crop&w=800&q=80",
-        "ingredients": ["500 g temizlenmiş karides", "2 yemek kaşığı tereyağı", "1 yemek kaşığı zeytinyağı", "3 diş sarımsak", "1 limon", "Maydanoz", "Pul biber"],
-        "recipe": "Karidesleri kâğıt havluyla kurulayın; sarımsağı ince doğrayın, limonun kabuğunu rendeleyip suyunu sıkın. Tavada zeytinyağıyla tereyağını eritin, sarımsağı yakmadan 30 saniye çevirin. Karidesleri tek sıra ekleyip her yüzünü 1-2 dakika, pembeleşip opaklaşana kadar pişirin. Limon suyu, pul biber ve kıyılmış maydanozla tavada harmanlayıp hemen sıcak servis edin."
+        "ingredients": ["200 g temizlenmiş karides", "1 yemek kaşığı tereyağı", "1 tatlı kaşığı zeytinyağı", "1 diş sarımsak", "1/2 limon", "Biraz maydanoz", "Az pul biber"],
+        "recipe": "Karidesleri kâğıt havluyla kurulayın; sarımsağı ince doğrayın, yarım limonun kabuğunu rendeleyip suyunu sıkın. Tavada zeytinyağıyla tereyağını eritin, sarımsağı yakmadan 30 saniye çevirin. Karidesleri ekleyip her yüzünü 1-2 dakika, pembeleşip opaklaşana kadar pişirin. Limon suyu, pul biber ve kıyılmış maydanozla harmanlayıp sıcak, küçük porsiyonlarda servis edin."
       },
       {
         "name": "Fırında çıtır peynirli paçanga böreği",
         "image": "https://images.unsplash.com/photo-1767124664944-2df3dcb7a83d?auto=format&fit=crop&w=800&q=80",
-        "ingredients": ["4 yufka", "200 g pastırma", "200 g kaşar peyniri", "2 domates", "2 yeşil biber", "2 yemek kaşığı zeytinyağı"],
-        "recipe": "Fırını 200°C'ye ısıtın. Domateslerin çekirdekli sulu kısmını çıkarıp küp doğrayın; biber, pastırma ve kaşarı ince şeritler halinde kesin. Yufkaları dört parçaya bölün, iç harcı paylaştırıp kenarlarını kapatarak sıkıca sarın. Ek yeri alta gelecek şekilde tepsiye dizin, üzerlerine zeytinyağı sürün. Önceden ısıtılmış fırında 15-20 dakika altın rengi ve çıtır olana kadar pişirin."
+        "ingredients": ["1 yufka", "60 g pastırma", "75 g kaşar peyniri", "1 küçük domates", "1 küçük yeşil biber", "1 tatlı kaşığı zeytinyağı"],
+        "recipe": "Fırını 200°C'ye ısıtın. Domatesin çekirdekli sulu kısmını çıkarıp küçük küp doğrayın; biber, pastırma ve kaşarı ince şeritler halinde kesin. Bir yufkayı dört parçaya bölün, iç harcı paylaştırıp kenarlarını kapatarak sıkıca sarın. Ek yeri alta gelecek şekilde tepsiye dizin, üzerlerine listedeki zeytinyağını sürün. Önceden ısıtılmış fırında 15-20 dakika altın rengi ve çıtır olana kadar pişirin; kişi başı bir küçük börek servis edin."
       },
       {
         "name": "Fırında dana bonfile ve mantar sosu",
         "image": "https://images.unsplash.com/photo-1600891964092-4316c288032e?auto=format&fit=crop&w=800&q=80",
-        "ingredients": ["800 g dana bonfile", "400 g mantar", "1 soğan", "1 yemek kaşığı zeytinyağı", "1 yemek kaşığı tereyağı", "1/2 su bardağı krema", "Taze kekik, karabiber, tuz"],
-        "recipe": "Bonfileyi pişirmeden 20 dakika önce buzdolabından çıkarıp kurulayın; karabiber, tuz ve kekikle tatlandırın. Fırını 200°C'ye ısıtın. Döküm tavayı iyice kızdırıp zeytinyağında etin her yüzünü 2 dakika mühürleyin; tavayla birlikte fırına alıp etin kalınlığına göre 8-14 dakika pişirin. Kesmeden önce 8-10 dakika dinlendirin ve ince dilimleyin. Aynı tavada soğan ve mantarı tereyağıyla yumuşatın, kremayı ilave edip 3-4 dakika koyulaştırın; sosu etin yanında servis edin."
+        "ingredients": ["400 g dana bonfile", "150 g mantar", "1 küçük soğan", "1 tatlı kaşığı zeytinyağı", "1 tatlı kaşığı tereyağı", "1/4 su bardağı krema", "Az taze kekik, karabiber ve tuz"],
+        "recipe": "Bonfileyi pişirmeden 20 dakika önce buzdolabından çıkarıp kurulayın; karabiber, tuz ve kekikle tatlandırın. Fırını 200°C'ye ısıtın. Tavayı iyice kızdırıp zeytinyağında etin her yüzünü yaklaşık 2 dakika mühürleyin; tavayla birlikte fırına alıp kalınlığına göre 8-14 dakika pişirin. Kesmeden önce 8-10 dakika dinlendirip ince dilimleyin. Aynı tavada küçük doğranmış soğan ve mantarı tereyağıyla yumuşatın, kremayı ekleyip 3-4 dakika koyulaştırın. Eti ince dilimler halinde, mantar sosunu yanında ve ölçülü porsiyonlarda servis edin."
       },
       {
         "name": "Roka, portakal ve nar salatası",
         "image": "https://images.unsplash.com/photo-1662192513841-c890cc6ff3f9?auto=format&fit=crop&w=800&q=80",
-        "ingredients": ["2 demet roka", "2 portakal", "1/2 su bardağı nar tanesi", "1/2 kırmızı soğan", "2 yemek kaşığı zeytinyağı", "1 yemek kaşığı balzamik sirke", "Ceviz içi"],
-        "recipe": "Rokayı yıkayıp salata kurutucusunda veya havluda tamamen kurutun. Portakalların kabuğunu ve beyaz zarını alıp dilimleyin; kırmızı soğanı ince piyazlık doğrayın. Zeytinyağı ve balzamik sirkeyi küçük kapta çırpın. Servisten hemen önce roka, portakal, soğan ve narı nazikçe karıştırıp sosu gezdirin; cevizle tamamlayın."
+        "ingredients": ["1 küçük demet roka", "1 portakal", "2 yemek kaşığı nar tanesi", "1/4 küçük kırmızı soğan", "1 yemek kaşığı zeytinyağı", "1 tatlı kaşığı balzamik sirke", "1 yemek kaşığı ceviz içi"],
+        "recipe": "Rokayı yıkayıp tamamen kurutun. Portakalın kabuğunu ve beyaz zarını alıp dilimleyin; kırmızı soğanın dörtte birini ince doğrayın. Zeytinyağı ve balzamik sirkeyi küçük kapta çırpın. Servisten hemen önce roka, portakal, soğan ve narı nazikçe karıştırıp sosu gezdirin; cevizle tamamlayın."
       },
       {
         "name": "Tatlı: vişneli çikolatalı pasta",
         "image": "https://images.unsplash.com/photo-1606983340126-99ab4feaa64a?auto=format&fit=crop&w=800&q=80",
-        "ingredients": ["1 hazır kakaolu pandispanya", "300 ml krema", "200 g bitter çikolata", "1 su bardağı vişne", "2 yemek kaşığı şeker"],
-        "recipe": "Vişneler dondurulmuşsa çözdürüp suyunu süzün; şekerle küçük tencerede 4-5 dakika pişirip tamamen soğutun. Kremayı kaynama noktasına yaklaşana kadar ısıtın, doğranmış bitter çikolatanın üzerine dökün ve 2 dakika bekleyip pürüzsüz ganaj olana kadar karıştırın. Pandispanyayı iki veya üç kata ayırın; katların arasına vişne ve az ganaj sürün. Pastanın dışını ganajla kaplayıp buzdolabında en az 2 saat dinlendirin; dilimlemeden 10 dakika önce oda sıcaklığına çıkarın."
+        "ingredients": ["1 küçük hazır kakaolu pandispanya", "150 ml krema", "100 g bitter çikolata", "1/2 su bardağı vişne", "1 yemek kaşığı şeker"],
+        "recipe": "Vişneler dondurulmuşsa çözdürüp suyunu süzün; şekerle küçük tencerede 4-5 dakika pişirip tamamen soğutun. Kremayı ısıtıp doğranmış bitter çikolatanın üzerine dökün; 2 dakika bekleyip pürüzsüz ganaj olana kadar karıştırın. Küçük pandispanyayı iki kata ayırın; arasına vişne ve ganajın bir kısmını sürün. Kalan ganajı üzerine ince bir kat halinde yayın. Buzdolabında en az 2 saat dinlendirip 4 küçük dilim halinde servis edin."
       },
       {
         "name": "İçecekler: köpüklü şarap, kırmızı şarap ve alkolsüz seçenek",
         "image": "https://images.unsplash.com/photo-1601118964938-228a89955311?auto=format&fit=crop&w=800&q=80",
-        "ingredients": ["1 şişe köpüklü şarap", "1-2 şişe kırmızı şarap", "Maden suyu", "Portakal ve limon dilimleri", "Buz"],
-        "recipe": "Köpüklü şarabı servis öncesi iyice soğutun; şişeyi dikkatlice açıp köpüğün taşmaması için kadehlere yavaşça paylaştırın. Kırmızı şarabı oda serinliğinde, su ve alkolsüz seçeneklerle birlikte sunun. Alkolsüz içecek için portakal ve limon dilimlerini sürahiye alın, buz ve soğuk maden suyu ekleyip hafifçe karıştırın. İçecekleri etiketlerine uygun şekilde ve ölçülü servis edin; suyu sofrada bulundurun. Alkol alındıysa araç kullanmayın."
+        "ingredients": ["Tercihe göre 1 şişe köpüklü şarap veya kırmızı şarap", "Alkolsüz seçenek için 2 şişe maden suyu", "1/2 portakal ve 1/2 limon", "Buz"],
+        "recipe": "Alkollü seçeneklerden yalnızca bir şişe alıp servis öncesi uygun sıcaklığa getirin. Alkolsüz seçenek için yarım portakal ve yarım limonu dilimleyip sürahiye alın; soğuk maden suyu ve buz ekleyin. Dört kişiye küçük kadehlerle ölçülü servis edin ve sofrada ayrıca su bulundurun. Alkol alındıysa araç kullanmayın."
       }
     ],
-    "note": "Yılbaşı akşamı için özel, bol mezeli ve çok seçenekli sofra. Alkol alındıysa araç kullanılmamalı."
+    "note": "4 kişi için tadımlık porsiyonlarla hazırlandı; meze ve sıcaklar küçük tabaklarda, ana yemek ve tatlı ölçülü servis edilir. Çeşitlilik korunurken artan malzeme azaltıldı. Alkol alındıysa araç kullanılmamalı."
   },
   "2027-01-01": {
     "title": "Sebzeli Kırmızı Mercimek Çorbası ve Tam Tahıllı Ekmek",
